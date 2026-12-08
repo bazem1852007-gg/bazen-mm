@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BAZEM | PS4 7.00 - Latest</title>
+  <title>BAZEM | PS4 Host Menu</title>
   <style>
     * {
       margin: 0;
@@ -20,23 +20,25 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 20px;
       text-align: center;
     }
 
     .top-title {
-      font-size: 20px;
+      font-size: 24px;
       font-weight: bold;
       margin-bottom: 14px;
+      letter-spacing: 0.5px;
     }
 
     .banner-box {
       width: 100%;
-      max-width: 820px;
-      border-radius: 10px;
+      max-width: 680px;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      margin-bottom: 18px;
     }
 
     .banner-box img {
@@ -45,20 +47,89 @@
       display: block;
     }
 
+    .menu-grid {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .menu-btn {
+      display: block;
+      padding: 14px 16px;
+      background-color: #151c2c;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 16px;
+      font-weight: bold;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .menu-btn:hover,
+    .menu-btn:focus {
+      background-color: #1f2940;
+      border-color: #ef4444;
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .menu-btn span {
+      display: block;
+      font-size: 12px;
+      font-weight: normal;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
     .bottom-text {
-      margin-top: 14px;
-      font-size: 15px;
-      color: #e2e8f0;
+      font-size: 14px;
+      color: #cbd5e1;
+      max-width: 680px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 520px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="top-title">BAZEM — PS4 (7.00 - Latest)</div>
+  <div class="top-title">BAZEM — PS4 HOST MENU</div>
 
   <div class="banner-box">
     <img src="WhatsApp%20Image%202026-11-11%20at%2019.12.54.jpeg" alt="BAZEM Banner" />
   </div>
 
-  <div class="bottom-text">من سوفت 7.00 لحد أحدث السوفتات — BAZEM</div>
+  <div class="menu-grid">
+    <a class="menu-btn" href="./fw-900/">
+      سوفت 9.00
+      <span>فتح مسار 9.00</span>
+    </a>
+
+    <a class="menu-btn" href="./fw-1100/">
+      سوفت 11.00
+      <span>فتح مسار 11.00</span>
+    </a>
+
+    <a class="menu-btn" href="./fw-1150/">
+      سوفت 11.50
+      <span>فتح مسار 11.50</span>
+    </a>
+
+    <a class="menu-btn" href="./payloads/">
+      الـ Payloads و GoldHEN
+      <span>مجلد الأدوات والملفات</span>
+    </a>
+  </div>
+
+  <div class="bottom-text">
+    BAZEM Host — اختر الإصدار أو القسم المطلوب بعد رفع ملفاته داخل المستودع
+  </div>
 </body>
 </html>
