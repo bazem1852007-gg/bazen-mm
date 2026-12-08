@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BAZEM | Auto Detect (7.00 - 14.02)</title>
+  <title>BAZEM | PS4 Host (7.00 - 14.02)</title>
   <style>
     * {
       margin: 0;
@@ -24,12 +24,20 @@
       text-align: center;
     }
 
+    .top-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
     .banner-box {
       width: 100%;
-      max-width: 650px;
+      max-width: 680px;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
       margin-bottom: 18px;
     }
 
@@ -44,30 +52,86 @@
       line-height: 1.7;
       margin-bottom: 16px;
       color: #e2e8f0;
+      max-width: 680px;
     }
 
-    .fallback-btn {
-      display: inline-block;
-      padding: 12px 18px;
+    .menu-grid {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .menu-btn {
+      display: block;
+      padding: 14px 16px;
       background-color: #151c2c;
       color: #ffffff;
       text-decoration: none;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 16px;
       font-weight: bold;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .menu-btn:hover,
+    .menu-btn:focus {
+      background-color: #1f2940;
+      border-color: #ef4444;
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .menu-btn span {
+      display: block;
+      font-size: 12px;
+      font-weight: normal;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 520px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="top-title">BAZEM — PS4 (7.00 - 14.02)</div>
+
   <div class="banner-box">
     <img src="WhatsApp%20Image%202026-11-11%20at%2019.12.54.jpeg" alt="BAZEM Banner" />
   </div>
 
   <div class="status-box" id="statusText">
-    جاري فحص إصدار النظام تلقائياً...
+    جاري فحص إصدار النظام تلقائياً (7.00 - 14.02)...
   </div>
 
-  <a class="fallback-btn" href="./fw-1150/">الدخول المباشر لصفحة 11.50</a>
+  <div class="menu-grid">
+    <a class="menu-btn" href="./fw-700-900/">
+      7.00 - 9.00
+      <span>مسار السوفتات من 7.00 إلى 9.00</span>
+    </a>
+
+    <a class="menu-btn" href="./fw-903-1100/">
+      9.03 - 11.00
+      <span>مسار السوفتات من 9.03 إلى 11.00</span>
+    </a>
+
+    <a class="menu-btn" href="./fw-1150/">
+      11.50
+      <span>مسار سوفت 11.50</span>
+    </a>
+
+    <a class="menu-btn" href="./fw-1152-1402/">
+      11.52 - 14.02
+      <span>مسار السوفتات من 11.52 إلى 14.02</span>
+    </a>
+  </div>
 
   <script>
     (function () {
@@ -77,8 +141,33 @@
 
       if (!match || !match[1]) {
         statusEl.innerHTML =
-          "لم يظهر رقم السوفت بوضوح من المتصفح.<br>يمكنك استخدام الزرار بالأسفل أو إضافة المجلدات الفرعية في المستودع.";
+          "لم يظهر رقم السوفت بوضوح من المتصفح.<br>اختر مجموعة السوفت المناسبة من الأزرار بالأسفل (7.00 - 14.02).";
         return;
       }
 
-      const fw =
+      const fw = parseFloat(match[1]);
+      let target = null;
+
+      if (fw >= 7.0 && fw <= 9.0) {
+        target = "./fw-700-900/";
+      } else if (fw > 9.0 && fw <= 11.0) {
+        target = "./fw-903-1100/";
+      } else if (Math.abs(fw - 11.5) < 0.01) {
+        target = "./fw-1150/";
+      } else if (fw > 11.5 && fw <= 14.02) {
+        target = "./fw-1152-1402/";
+      }
+
+      if (target) {
+        statusEl.textContent = "تم رصد إصدار " + match[1] + " — جاري التحويل التلقائي...";
+        setTimeout(function () {
+          window.location.href = target;
+        }, 1200);
+      } else {
+        statusEl.textContent =
+          "إصدار النظام المرصود: " + match[1] + " — اختر من الفئات المتاحة (7.00 - 14.02).";
+      }
+    })();
+  </script>
+</body>
+</html>
